@@ -1,4 +1,5 @@
 import { clientIpFromForwardedFor, intFromEnv } from "@opengmb/core/limits";
+import { ACTING_PERSON_HEADER, PIXIE_DELEGATED_ACTIONS } from "@opengmb/core/pixie-delegation";
 
 /** Request headers the MCP protocol uses; everything else (cookies, host, hop-by-hop) stays behind. */
 const FORWARD_REQUEST = ["authorization", "mcp-session-id", "mcp-protocol-version", "accept", "content-type", "last-event-id"];
@@ -37,10 +38,11 @@ export async function proxyMcp(request: Request, opts: McpProxyOptions = {}): Pr
     const v = request.headers.get(name);
     if (v !== null) headers.set(name, v);
   }
-  // Pixie delegates review syncs to a trusted token. The MCP service verifies the token and acting person.
-  if (upstreamPath === "/v1/actions/reviews.sync" && request.method === "POST") {
-    const actingPerson = request.headers.get("x-acting-person");
-    if (actingPerson) headers.set("x-acting-person", actingPerson);
+  // Pixie delegates a short list of actions to a trusted token. The MCP service verifies the token and acting person.
+  const actionName = upstreamPath.startsWith("/v1/actions/") ? upstreamPath.slice("/v1/actions/".length) : "";
+  if (request.method === "POST" && PIXIE_DELEGATED_ACTIONS.has(actionName)) {
+    const actingPerson = request.headers.get(ACTING_PERSON_HEADER);
+    if (actingPerson) headers.set(ACTING_PERSON_HEADER, actingPerson);
   }
   headers.set("x-forwarded-for", clientIpFromForwardedFor(request.headers.get("x-forwarded-for"), hops));
 

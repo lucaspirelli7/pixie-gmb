@@ -116,7 +116,12 @@ describe("proxyMcp for the REST API", () => {
 
   it.each([
     ["/v1/actions/reviews.sync", "operator@example.test"],
-    ["/v1/actions/reviewReplies.publish", undefined],
+    ["/v1/actions/reviewReplies.approve", "operator@example.test"],
+    ["/v1/actions/reviewReplies.publish", "operator@example.test"],
+    ["/v1/actions/posts.approve", "operator@example.test"],
+    ["/v1/actions/posts.schedule", "operator@example.test"],
+    ["/v1/actions/reviewReplies.deletePublished", undefined],
+    ["/v1/actions/profile.apply", undefined],
     ["/mcp", undefined],
   ])("scopes the Pixie acting-person header for %s", async (upstreamPath, expected) => {
     seen = [];
