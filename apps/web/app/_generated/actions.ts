@@ -439,6 +439,16 @@ export async function workspaceSettings_update(input: unknown = {}) {
   return runAction("workspaceSettings.update", input);
 }
 
+/** Pixie fork. List the per-location approval rules: for every location in scope (optionally only workspaceId or locationIds), custom says whether it has its own rule; autoApproveMinStars (4, 5 or null) and autoPublish are the rule in effect for that location (its own, else the workspace's). locked is true for a HIPAA covered entity. 1-3 star replies are always manual. */
+export async function pixieLocationReplyRules_list(input: unknown = {}) {
+  return runAction("pixieLocationReplyRules.list", input);
+}
+
+/** Pixie fork. Set one location's approval rule: autoApproveMinStars 4 or 5 auto-approves replies to that location's reviews rated at least that (null = always manual); autoPublish publishes them once approved (needs autoApproveMinStars). It replaces the workspace rule for that location only. inherit true removes the location's rule so it follows the workspace again. Turning it on is the client's express consent for publishing those replies: it records who (the person who approved it in Pixie, or the signed-in owner/admin) and when. Refused for a HIPAA covered entity. 1-3 star replies are always manual. Needs review:configure. An API token can apply it only as a Pixie delegated action. */
+export async function pixieLocationReplyRules_set(input: unknown = {}) {
+  return runAction("pixieLocationReplyRules.set", input);
+}
+
 /** List a workspace's reply templates, ordered by name. generic is true when the body uses no reviewer-specific variable ({reviewer_first_name}); healthcare workspaces can only render generic templates. Variables: {reviewer_first_name}, {location_name}, {phone}. */
 export async function replyTemplates_list(input: unknown = {}) {
   return runAction("replyTemplates.list", input);

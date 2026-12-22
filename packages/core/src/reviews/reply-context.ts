@@ -2,7 +2,8 @@ import { and, desc, eq, isNotNull, ne, sql } from "drizzle-orm";
 import { locations, reviews, type Tx } from "@opengmb/db";
 import { DUPLICATE_WINDOW_REPLIES } from "../config/google-limits";
 import type { GuardrailContext } from "../guardrails";
-import { getWorkspaceReplySettings, type WorkspaceReplySettings } from "./workspace-settings";
+import { getReplySettingsForLocation } from "./pixie-location-rules";
+import type { WorkspaceReplySettings } from "./workspace-settings";
 
 /**
  * The guardrail context for `body` as a reply to `reviewId`. Settings come only from
@@ -30,7 +31,8 @@ export async function buildGuardrailContext(
     .innerJoin(locations, eq(locations.id, reviews.locationId))
     .where(eq(reviews.id, p.reviewId));
   if (!row) return null;
-  const settings = await getWorkspaceReplySettings(tx, row.workspaceId);
+  // Pixie fork: a location's own approval rule replaces the workspace's (pixie-location-rules.ts).
+  const settings = await getReplySettingsForLocation(tx, row.workspaceId, row.locationId);
   const recent = await recentLocationReplies(tx, row.locationId, p.reviewId);
   const rating = row.rating;
   return {

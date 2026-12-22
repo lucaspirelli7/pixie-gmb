@@ -15,6 +15,7 @@ import { defineAction, type ActionContext } from "../registry";
 import { getReviewRow, type ReviewRow } from "../reviews/queries";
 import { buildGuardrailContext } from "../reviews/reply-context";
 import { reviewerFirstName } from "../reviews/templates";
+import { getReplySettingsForLocation } from "../reviews/pixie-location-rules";
 import { decideApproval, getWorkspaceReplySettings } from "../reviews/workspace-settings";
 import { workspaceTimeZone } from "./posts";
 import { reviewRepliesCreateDraft, reviewRepliesSubmit } from "./reviewReplies";
@@ -179,7 +180,7 @@ export async function saveAndSubmitDraft(ctx: ActionContext, review: ReviewRow, 
   // Warnings are stored with the draft and a person sees them in approval. But when the client's
   // star rule would approve (and maybe publish) it, warnings are NOT acknowledged for the person:
   // the draft stays a draft until someone reads them.
-  const settings = await getWorkspaceReplySettings(ctx.tx, review.workspaceId);
+  const settings = await getReplySettingsForLocation(ctx.tx, review.workspaceId, review.locationId);
   const autoApproves = decideApproval(settings, review.starRating).autoApprove;
   try {
     return await ctx.tx.transaction(async (sp2) => {

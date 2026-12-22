@@ -4,14 +4,15 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "OpenGMB",
-    short_name: "OpenGMB",
-    description: "Manage Google Business Profiles: reviews, posts and approvals.",
+    name: "pixie. · Reseñas",
+    short_name: "pixie.",
+    description: "Reseñas, publicaciones y aprobaciones de Google Business, de Pixie Estudio.",
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#c2410c",
+    // El ícono es el átomo de Pixie sobre negro (el mismo favicon de estudiopixie.com.ar).
+    background_color: "#08080b",
+    theme_color: "#8155ee",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },

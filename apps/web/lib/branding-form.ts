@@ -1,5 +1,5 @@
 // Pure Branding page logic. Client-safe (theme helpers only).
-import { brandTokens, shellBrand } from "./theme/brand";
+import { brandTokens, isBranded, shellBrand } from "./theme/brand";
 import { contrast, isHex, WHITE } from "./theme/color";
 import { LIGHT } from "./theme/tokens";
 
@@ -49,7 +49,7 @@ export function previewStyle(primary: string, accent: string): Record<string, st
 }
 
 /** The header block the preview draws: the same rule as the real shell (shellBrand). */
-export function previewBrand(v: BrandingInput): { name: string; mark: string; logoUrl: string | null; branded: boolean } {
+export function previewBrand(v: BrandingInput): { name: string; mark: string; logoUrl: string | null; markUrl: string | null; branded: boolean } {
   const logo = v.logoUrl.trim().startsWith("https://") ? v.logoUrl.trim() : null;
   const s = shellBrand({
     agencyName: v.agencyName ?? "",
@@ -57,5 +57,5 @@ export function previewBrand(v: BrandingInput): { name: string; mark: string; lo
     primaryColor: v.primaryColor.trim() || null,
     accentColor: v.accentColor.trim() || null,
   });
-  return { name: s.name, mark: s.mark, logoUrl: s.logoUrl, branded: s.subline !== "by Synectus" };
+  return { name: s.name, mark: s.mark, logoUrl: s.logoUrl, markUrl: s.markUrl, branded: isBranded({ logoUrl: logo, primaryColor: v.primaryColor.trim() || null, accentColor: v.accentColor.trim() || null }) };
 }

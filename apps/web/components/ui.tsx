@@ -1,5 +1,6 @@
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { shellBrand, type ShellBrand } from "../lib/theme/brand";
+import { BrandMark } from "./brand-mark";
 
 /**
  * Auth pages (sign in, sign up, two-factor, invitation): a brand row, one centred card that is the
@@ -24,17 +25,7 @@ export function Card({
   return (
     <div className="flex min-h-screen flex-col bg-muted text-foreground">
       <div className="flex items-center gap-2.5 px-4 py-6 sm:px-8">
-        {brand.logoUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element -- agency-supplied https URL, not optimised by next/image
-          <img src={brand.logoUrl} alt="" height={32} className="h-8 w-auto" />
-        ) : (
-          <span
-            aria-hidden
-            className="flex size-8 items-center justify-center rounded-control bg-brand font-display text-lg font-extrabold text-brand-foreground"
-          >
-            {brand.mark}
-          </span>
-        )}
+        <BrandMark logoUrl={brand.logoUrl} markUrl={brand.markUrl} mark={brand.mark} className="rounded-control text-lg" />
         <span className="font-display text-xl font-extrabold">{brand.name}</span>
         <span className="text-sm text-muted-foreground">{brand.subline}</span>
       </div>

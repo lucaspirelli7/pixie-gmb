@@ -7,6 +7,7 @@ import { brandingInputError, contrastReadout, previewBrand, previewStyle } from 
 import { Pill, TableWrap, tdClass, thClass } from "./page-parts";
 import { LogoUploader } from "./logo-uploader";
 import { buttonClass, ErrorText, inputClass, secondaryButtonClass } from "./ui";
+import { BrandMark } from "./brand-mark";
 
 type Values = { agencyName: string; logoUrl: string | null; primaryColor: string | null; accentColor: string | null };
 
@@ -241,14 +242,7 @@ export function BrandingForm({
         <div className="flex flex-col gap-2">
           <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{t("appHeader")}</span>
           <div className="flex items-center gap-2.5 rounded-control border border-border bg-card p-3">
-            {brand.logoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element -- agency-supplied https URL, as in the shell
-              <img src={brand.logoUrl} alt="" className="h-8 w-auto" />
-            ) : (
-              <span aria-hidden className="flex size-8 items-center justify-center rounded-[9px] bg-brand font-display text-[17px] font-extrabold text-brand-foreground">
-                {brand.mark}
-              </span>
-            )}
+            <BrandMark logoUrl={brand.logoUrl} markUrl={brand.markUrl} mark={brand.mark} />
             <span className="font-display font-extrabold">{brand.name}</span>
           </div>
         </div>

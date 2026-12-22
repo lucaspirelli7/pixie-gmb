@@ -1556,6 +1556,43 @@ export const workspaceReplySettings = pgTable(
   ],
 );
 
+/**
+ * Pixie fork: per-location approval rule. When a location has a row, its autoApproveMinStars and autoPublish
+ * replace the workspace's for replies to that location's reviews (the rest of the workspace settings still
+ * apply, and HIPAA still locks it off). No row = the workspace rule. Set from Pixie on behalf of the person who
+ * turned it on (enabledByPerson, an email) or by a signed-in owner/admin (enabledBy).
+ */
+export const pixieLocationReplyRules = pgTable(
+  "pixie_location_reply_rules",
+  {
+    locationId: uuid("location_id")
+      .primaryKey()
+      .references(() => locations.id, { onDelete: "cascade" }),
+    orgId: orgId(),
+    workspaceId: uuid("workspace_id")
+      .notNull()
+      .references(() => workspaces.id),
+    autoApproveMinStars: smallint("auto_approve_min_stars"),
+    autoPublish: boolean("auto_publish").notNull().default(false),
+    /** Who switched auto-approve on and when. Null while it is off. */
+    enabledBy: text("enabled_by").references(() => users.id),
+    enabledByPerson: text("enabled_by_person"),
+    enabledAt: timestamp("enabled_at", { withTimezone: true }),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("pixie_location_reply_rules_workspace_idx").on(t.workspaceId),
+    check(
+      "pixie_location_reply_rules_min_stars_check",
+      sql`${t.autoApproveMinStars} IS NULL OR ${t.autoApproveMinStars} IN (4, 5)`,
+    ),
+    check(
+      "pixie_location_reply_rules_publish_needs_approve_check",
+      sql`NOT ${t.autoPublish} OR ${t.autoApproveMinStars} IS NOT NULL`,
+    ),
+  ],
+);
+
 /** Reply templates, per workspace. `generic` is computed from the body (no reviewer-specific variable). */
 export const replyTemplates = pgTable(
   "reply_templates",

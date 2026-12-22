@@ -147,6 +147,7 @@ export {
   verificationState,
 } from "./verification";
 export { workspaceSettingsGet, workspaceSettingsUpdate } from "./workspaceSettings";
+export { pixieLocationReplyRulesList, pixieLocationReplyRulesSet } from "./pixieLocationReplyRules";
 export {
   workspacesCreate,
   workspacesDelete,
@@ -361,6 +362,7 @@ import {
   verificationState,
 } from "./verification";
 import { workspaceSettingsGet, workspaceSettingsUpdate } from "./workspaceSettings";
+import { pixieLocationReplyRulesList, pixieLocationReplyRulesSet } from "./pixieLocationReplyRules";
 import {
   workspacesCreate,
   workspacesDelete,
@@ -510,6 +512,8 @@ export const actions: readonly AnyAction[] = [
   reviewRepliesDeletePublished,
   workspaceSettingsGet,
   workspaceSettingsUpdate,
+  pixieLocationReplyRulesList,
+  pixieLocationReplyRulesSet,
   replyTemplatesList,
   replyTemplatesCreate,
   replyTemplatesUpdate,

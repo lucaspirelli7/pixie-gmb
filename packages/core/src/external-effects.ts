@@ -37,6 +37,8 @@ export const EXTERNAL_EFFECT_ACTIONS: ReadonlySet<string> = new Set([
   "reports.definitions.create",
   "reports.definitions.update",
   "reports.share",
+  // Pixie fork: a location's auto-approve / auto-publish rule is consent to publish to Google.
+  "pixieLocationReplyRules.set",
   "reviewReplies.approve",
   "reviewReplies.deletePublished",
   "reviewReplies.publish",

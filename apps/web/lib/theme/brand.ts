@@ -60,19 +60,28 @@ export function brandCss(b: Colours | null): string | null {
   return t ? themeCss(t.light, t.dark) : null;
 }
 
-export type ShellBrand = { name: string; subline: string; mark: string; logoUrl: string | null };
+/** markUrl: the image mark of the default Pixie brand (the atom favicon of estudiopixie.com.ar); null for an agency. */
+export type ShellBrand = { name: string; subline: string; mark: string; logoUrl: string | null; markUrl: string | null };
+
+export const PIXIE_MARK_URL = "/icons/pixie-atom.png";
 
 /**
  * The top-left brand block. branding.get always returns an agencyName (it falls back to the
  * organization name), so "branded" means the agency set a logo or a colour.
  */
+/** True once the agency set a logo or a colour: then its own name and logo replace the Pixie brand. */
+export function isBranded(b: Pick<Branding, "logoUrl" | "primaryColor" | "accentColor"> | null): boolean {
+  return Boolean(b && (b.logoUrl || isHex(b.primaryColor) || isHex(b.accentColor)));
+}
+
 export function shellBrand(b: Branding | null): ShellBrand {
-  const branded = Boolean(b && (b.logoUrl || isHex(b.primaryColor) || isHex(b.accentColor)));
+  const branded = isBranded(b);
   const name = branded && b ? b.agencyName.trim() || "pixie." : "pixie.";
   return {
     name,
     subline: "Reseñas & Google Business",
     mark: name === "pixie." ? "P." : name.trim().charAt(0).toUpperCase() || "P",
     logoUrl: branded && b?.logoUrl ? b.logoUrl : null,
+    markUrl: name === "pixie." ? PIXIE_MARK_URL : null,
   };
 }

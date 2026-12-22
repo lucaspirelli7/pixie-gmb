@@ -4,10 +4,10 @@ vi.mock("next/font/google", () => ({ Inter: () => ({ variable: "" }), Plus_Jakar
 import { metadata } from "../app/layout";
 
 describe("root metadata icons", () => {
-  it("exposes the svg, the 192 png and the 48px ico, plus the apple touch icon", () => {
+  it("exposes the Pixie atom as the 192 png and the 48px ico, plus the apple touch icon", () => {
     const icons = metadata.icons as { icon: { url: string; sizes?: string; type?: string }[]; apple: string };
-    expect(icons.icon.map((i) => i.url)).toEqual(["/icons/icon.svg", "/icons/icon-192.png", "/favicon.ico"]);
-    expect(icons.icon[2]?.sizes).toBe("48x48");
+    expect(icons.icon.map((i) => i.url)).toEqual(["/icons/icon-192.png", "/favicon.ico"]);
+    expect(icons.icon[1]?.sizes).toBe("48x48");
     expect(icons.apple).toBe("/icons/apple-touch-icon.png");
   });
   it("favicon.ico is an ICO with 16, 32 and 48 px entries", () => {

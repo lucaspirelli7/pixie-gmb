@@ -17,6 +17,7 @@ import { NavIcon } from "./shell/icons";
 import { LiveStatusBanner, LiveStatusPill } from "./shell/live-status";
 import { ScopeSwitcher } from "./shell/scope-switcher";
 import { UserMenu } from "./shell/user-menu";
+import { BrandMark } from "./brand-mark";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
@@ -107,17 +108,7 @@ export function AppShell({
           aria-label={t("home", { name: brand.name })}
           className={`flex min-w-0 shrink-0 items-center gap-2.5 rounded-control lg:w-[212px] ${focus}`}
         >
-          {brand.logoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element -- agency-supplied https URL, not optimised by next/image
-            <img src={brand.logoUrl} alt="" className="h-8 w-auto" />
-          ) : (
-            <span
-              aria-hidden
-              className="flex size-8 items-center justify-center rounded-[9px] bg-brand font-display text-[17px] font-extrabold text-brand-foreground"
-            >
-              {brand.mark}
-            </span>
-          )}
+          <BrandMark logoUrl={brand.logoUrl} markUrl={brand.markUrl} mark={brand.mark} />
           <span className="hidden min-w-0 flex-col leading-4 sm:flex">
             <span className="truncate font-display text-[15px] font-extrabold" title={brand.name}>
               {brand.name}
