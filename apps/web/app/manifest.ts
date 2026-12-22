@@ -4,8 +4,8 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "pixie. · Reseñas",
-    short_name: "pixie.",
+    name: "Pixie GMB Studio",
+    short_name: "Pixie GMB",
     description: "Reseñas, publicaciones y aprobaciones de Google Business, de Pixie Estudio.",
     start_url: "/",
     scope: "/",

@@ -9,10 +9,10 @@ const PUBLIC_DIR = path.resolve(__dirname, "../public");
 const sw = readFileSync(path.join(PUBLIC_DIR, "sw.js"), "utf8");
 
 describe("root layout metadata", () => {
-  it("names the app pixie. in the page title and the Apple home-screen title (read from the source: layout.tsx loads next/font)", () => {
+  it("names the app Pixie GMB Studio in the page title and the Apple home-screen title (read from the source: layout.tsx loads next/font)", () => {
     const src = readFileSync(path.resolve(__dirname, "../app/layout.tsx"), "utf8");
-    expect(src).toContain('title: "pixie. · Reseñas",');
-    expect(src).toContain('appleWebApp: { capable: true, title: "pixie. · Reseñas" }');
+    expect(src).toContain('title: "Pixie GMB Studio",');
+    expect(src).toContain('appleWebApp: { capable: true, title: "Pixie GMB Studio" }');
     expect(src).not.toContain("SynGMB");
   });
 });
@@ -20,8 +20,8 @@ describe("root layout metadata", () => {
 describe("web app manifest", () => {
   const m = manifest();
   it("is installable: name, start URL, standalone display, 192 and 512 PNG icons", () => {
-    expect(m.name).toBe("pixie. · Reseñas");
-    expect(m.short_name).toBe("pixie.");
+    expect(m.name).toBe("Pixie GMB Studio");
+    expect(m.short_name).toBe("Pixie GMB");
     expect(m.start_url).toBe("/");
     expect(m.display).toBe("standalone");
     const icons = m.icons ?? [];

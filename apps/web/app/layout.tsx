@@ -26,7 +26,7 @@ const devanagari = Noto_Sans_Devanagari({
 });
 
 export const metadata = {
-  title: "pixie. · Reseñas",
+  title: "Pixie GMB Studio",
   icons: {
     icon: [
       { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
@@ -34,7 +34,7 @@ export const metadata = {
     ],
     apple: "/icons/apple-touch-icon.png",
   },
-  appleWebApp: { capable: true, title: "pixie. · Reseñas" },
+  appleWebApp: { capable: true, title: "Pixie GMB Studio" },
 };
 export const viewport = { themeColor: "#8155ee" };
 
