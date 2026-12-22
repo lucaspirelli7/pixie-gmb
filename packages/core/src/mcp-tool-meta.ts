@@ -58,7 +58,7 @@ export const DESTRUCTIVE_ACTIONS: ReadonlySet<string> = new Set([
   ...PRIVATE_DESTRUCTIVE_ACTIONS,
   // Changes something outside OpenGMB (external-effects.ts)
   "webhooks.sendTest", "googleConnections.connect", "googleConnections.disconnect", "locations.import", "locations.setStatus",
-  "reviewRequests.start", "reviewReplies.approve", "reviewReplies.publish", "reviewReplies.deletePublished", "workspaceSettings.update",
+  "reviewRequests.start", "reviewReplies.approve", "reviewReplies.publish", "reviewReplies.deletePublished", "workspaceSettings.update", "pixieLocationReplyRules.set",
   "posts.approve", "posts.schedule", "posts.deletePublished", "posts.approveEdit", "reports.definitions.create",
   "reports.definitions.update", "reports.share", "profile.approve", "profile.apply", "googleNotifications.registerAll",
   "profile.autoRevert.set", "media.add", "media.upload", "media.uploadMany", "media.cancelScheduled", "media.delete",

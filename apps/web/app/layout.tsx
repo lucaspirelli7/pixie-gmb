@@ -29,7 +29,6 @@ export const metadata = {
   title: "pixie. · Reseñas",
   icons: {
     icon: [
-      { url: "/icons/icon.svg", type: "image/svg+xml" },
       { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/favicon.ico", sizes: "48x48" },
     ],

@@ -19,6 +19,7 @@ export const PIXIE_DELEGATED_ACTIONS: ReadonlySet<string> = new Set([
   "reviews.sync",
   "reviewReplies.approve",
   "reviewReplies.publish",
+  "pixieLocationReplyRules.set",
   "posts.approve",
   "posts.schedule",
 ]);

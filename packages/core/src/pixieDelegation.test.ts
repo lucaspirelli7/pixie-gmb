@@ -82,7 +82,7 @@ describe("isPixieDelegation", () => {
     expect(isPixieDelegation(actor, "reviewReplies.deletePublished", env)).toBe(false);
     expect(isPixieDelegation(actor, "profile.apply", env)).toBe(false);
     expect([...PIXIE_DELEGATED_ACTIONS].sort()).toEqual(
-      ["posts.approve", "posts.schedule", "reviewReplies.approve", "reviewReplies.publish", "reviews.sync"],
+      ["pixieLocationReplyRules.set", "posts.approve", "posts.schedule", "reviewReplies.approve", "reviewReplies.publish", "reviews.sync"],
     );
   });
 });

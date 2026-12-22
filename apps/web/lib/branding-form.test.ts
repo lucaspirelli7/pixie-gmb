@@ -75,11 +75,12 @@ describe("previewStyle", () => {
 });
 
 describe("previewBrand", () => {
-  it("shows the default OpenGMB mark when nothing is set", () => {
+  it("shows the default Pixie mark when nothing is set", () => {
     expect(previewBrand({ agencyName: "Synectus", logoUrl: "", primaryColor: "", accentColor: "" })).toEqual({
-      name: "OpenGMB",
-      mark: "O",
+      name: "pixie.",
+      mark: "P.",
       logoUrl: null,
+      markUrl: "/icons/pixie-atom.png",
       branded: false,
     });
   });
@@ -87,7 +88,7 @@ describe("previewBrand", () => {
   it("uses the agency name and an https logo once branded", () => {
     expect(
       previewBrand({ agencyName: "Acme", logoUrl: "https://x.test/l.png", primaryColor: "#1f5f8b", accentColor: "" }),
-    ).toEqual({ name: "Acme", mark: "A", logoUrl: "https://x.test/l.png", branded: true });
+    ).toEqual({ name: "Acme", mark: "A", logoUrl: "https://x.test/l.png", markUrl: null, branded: true });
     expect(
       previewBrand({ agencyName: "Acme", logoUrl: "http://x.test/l.png", primaryColor: "#1f5f8b", accentColor: "" }).logoUrl,
     ).toBeNull();
